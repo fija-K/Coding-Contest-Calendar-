@@ -2407,4 +2407,24 @@ a:focus-visible {
   margin-left: 0.25rem;
 }
 
+.footer-content .footer-credit {
+  color: var(--muted-foreground);
+}
+
+.footer-author {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.footer-email-link {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.footer-email-link:hover {
+  color: #c084fc;
+  text-decoration: underline;
+}
+
 

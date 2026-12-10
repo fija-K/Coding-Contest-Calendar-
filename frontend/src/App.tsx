@@ -617,6 +617,15 @@ export const App: React.FC = () => {
           <p>
             ContestCal &bull; Developer Competitive Programming Calendar &bull; Automated Real-time Schedule Ingestion
           </p>
+          <p className="footer-credit">
+            Built by <span className="footer-author">Fija Khan</span> &bull;{' '}
+            <a
+              href="mailto:00fijakhan123@gmail.com"
+              className="footer-email-link mono"
+            >
+              00fijakhan123@gmail.com
+            </a>
+          </p>
         </div>
       </footer>
     </div>

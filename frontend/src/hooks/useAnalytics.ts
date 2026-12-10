@@ -42,6 +42,9 @@ export function useAnalytics() {
       const visitorId = getOrCreateVisitorId();
       const data = await recordStudentVisit(visitorId);
       setAnalytics((prev) => {
+        if (data.is_persistent) {
+          return data;
+        }
         const prevTotal = prev?.total_visits || 0;
         const safeTotal = Math.max(data.total_visits, prevTotal);
         return {
@@ -61,6 +64,9 @@ export function useAnalytics() {
       setIsLoading(true);
       const data = await fetchAnalyticsStats();
       setAnalytics((prev) => {
+        if (data.is_persistent) {
+          return data;
+        }
         const prevTotal = prev?.total_visits || 0;
         const safeTotal = Math.max(data.total_visits, prevTotal);
         return {

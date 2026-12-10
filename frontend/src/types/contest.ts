@@ -64,4 +64,5 @@ export interface AnalyticsData {
   current_month_name: string;
   monthly_history: MonthStat[];
   visitor_id: string;
+  is_persistent?: boolean;
 }

@@ -4,8 +4,15 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 def get_default_database_url() -> str:
-    env_db = os.environ.get("DATABASE_URL")
+    env_db = (
+        os.environ.get("DATABASE_URL")
+        or os.environ.get("POSTGRES_URL")
+        or os.environ.get("POSTGRES_PRISMA_URL")
+    )
     if env_db:
+        # SQLAlchemy 2.0 requires postgresql:// instead of postgres://
+        if env_db.startswith("postgres://"):
+            env_db = "postgresql://" + env_db[len("postgres://"):]
         return env_db
     # If running on Vercel or serverless, root filesystem is read-only, use /tmp
     if os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME"):
@@ -18,6 +25,17 @@ class Settings(BaseSettings):
     API_V1_STR: str = "/api/v1"
     
     DATABASE_URL: str = get_default_database_url()
+    UPSTASH_REDIS_REST_URL: str = (
+        os.environ.get("UPSTASH_REDIS_REST_URL")
+        or os.environ.get("KV_REST_API_URL")
+        or ""
+    )
+    UPSTASH_REDIS_REST_TOKEN: str = (
+        os.environ.get("UPSTASH_REDIS_REST_TOKEN")
+        or os.environ.get("KV_REST_API_TOKEN")
+        or ""
+    )
+    BASELINE_VISITS: int = int(os.environ.get("BASELINE_VISITS", "142"))
     
     CORS_ORIGINS: List[str] = [
         "http://localhost:5173",

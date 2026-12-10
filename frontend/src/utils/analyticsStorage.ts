@@ -21,11 +21,11 @@ export function getStoredMaxVisits(): number {
 /**
  * Persists a new observed high-water mark for website visits.
  */
-export function saveStoredMaxVisits(count: number): void {
+export function saveStoredMaxVisits(count: number, force: boolean = false): void {
   if (typeof window === 'undefined' || !window.localStorage) return;
   try {
     const current = getStoredMaxVisits();
-    if (count > current) {
+    if (force || count > current) {
       localStorage.setItem(MAX_VISITS_KEY, String(count));
     }
   } catch {}

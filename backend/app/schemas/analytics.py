@@ -26,3 +26,4 @@ class AnalyticsResponse(BaseModel):
     current_month_name: str
     monthly_history: List[MonthStat]
     visitor_id: str
+    is_persistent: bool = False

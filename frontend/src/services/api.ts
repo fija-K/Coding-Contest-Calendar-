@@ -174,9 +174,14 @@ export async function recordStudentVisit(visitorId?: string): Promise<AnalyticsD
     }
 
     const data: AnalyticsData = await response.json();
-    // Strictly monotonic: never drop below lastKnown count
-    data.total_visits = Math.max(data.total_visits || 0, lastKnown);
-    saveStoredMaxVisits(data.total_visits);
+    if (data.is_persistent) {
+      // Server is backed by a persistent global store; use its exact count across all devices
+      saveStoredMaxVisits(data.total_visits, true);
+    } else {
+      // Ephemeral serverless fallback: keep strictly monotonic locally
+      data.total_visits = Math.max(data.total_visits || 0, lastKnown);
+      saveStoredMaxVisits(data.total_visits);
+    }
     return data;
   } catch (err) {
     console.warn('Analytics ping warning, preserving monotonic visit count:', err);
@@ -211,8 +216,12 @@ export async function fetchAnalyticsStats(): Promise<AnalyticsData> {
     }
 
     const data: AnalyticsData = await response.json();
-    data.total_visits = Math.max(data.total_visits || 0, lastKnown);
-    saveStoredMaxVisits(data.total_visits);
+    if (data.is_persistent) {
+      saveStoredMaxVisits(data.total_visits, true);
+    } else {
+      data.total_visits = Math.max(data.total_visits || 0, lastKnown);
+      saveStoredMaxVisits(data.total_visits);
+    }
     return data;
   } catch (err) {
     return {

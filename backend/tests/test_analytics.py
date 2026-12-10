@@ -32,11 +32,11 @@ def test_analytics_record_and_get_stats(client):
     assert len(stats["monthly_history"]) >= 1
 
     # 5. High-water mark synchronization:
-    # If client reports observing 500 visits from another container,
+    # If client reports observing 1000 visits from another container,
     # the serverless container must sync forward and not decrement!
     res_sync = client.post(
         "/api/v1/analytics/visit",
-        json={"visitor_id": "test_sync_student", "client_last_visits": 500}
+        json={"visitor_id": "test_sync_student", "client_last_visits": 1000}
     )
     assert res_sync.status_code == 200
-    assert res_sync.json()["total_visits"] == 501
+    assert res_sync.json()["total_visits"] == 1001

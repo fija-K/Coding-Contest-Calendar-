@@ -1,5 +1,5 @@
 export const MAX_VISITS_KEY = 'ccc_max_observed_visits';
-export const BASELINE_DEFAULT_VISITS = 142;
+export const BASELINE_DEFAULT_VISITS = 534;
 
 /**
  * Returns the highest visit count observed by this browser across sessions.

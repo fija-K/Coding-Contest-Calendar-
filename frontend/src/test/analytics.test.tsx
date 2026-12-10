@@ -186,21 +186,21 @@ describe('Total Visits Counter (Hover-only) & Recently Finished 7-Day Auto-Remov
   });
 
   it('enforces monotonic visits count and never allows the counter to decrease', async () => {
-    localStorage.setItem('ccc_max_observed_visits', '250');
-    // Mock server returning a lower number (e.g. 130 from a colder serverless worker)
+    localStorage.setItem('ccc_max_observed_visits', '750');
+    // Mock server returning a lower number (e.g. 540 from a colder serverless worker)
     vi.mocked(api.recordStudentVisit).mockResolvedValue({
       ...mockAnalytics,
-      total_visits: 130,
+      total_visits: 540,
     });
 
     render(<App />);
 
-    // Display must preserve the high-water mark of 250 and not drop to 130!
+    // Display must preserve the high-water mark of 750 and not drop to 540!
     await waitFor(() => {
       const visitPill = screen.getByTestId('header-visit-counter');
       expect(visitPill).toBeInTheDocument();
-      expect(visitPill).toHaveTextContent('250 visits');
-      expect(visitPill).toHaveTextContent('250 total website visits');
+      expect(visitPill).toHaveTextContent('750 visits');
+      expect(visitPill).toHaveTextContent('750 total website visits');
     });
   });
 });

@@ -35,7 +35,7 @@ class Settings(BaseSettings):
         or os.environ.get("KV_REST_API_TOKEN")
         or ""
     )
-    BASELINE_VISITS: int = int(os.environ.get("BASELINE_VISITS", "142"))
+    BASELINE_VISITS: int = int(os.environ.get("BASELINE_VISITS", "534"))
     
     CORS_ORIGINS: List[str] = [
         "http://localhost:5173",

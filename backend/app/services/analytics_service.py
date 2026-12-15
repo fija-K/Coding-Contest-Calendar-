@@ -70,6 +70,9 @@ class AnalyticsService:
             return None
 
         total_visits = int(results[1] or self.BASELINE_VISITS)
+        if total_visits < self.BASELINE_VISITS:
+            total_visits = self.BASELINE_VISITS + 1
+            self._redis_pipeline([["SET", total_key, str(total_visits)]])
         today_visits = int(results[2] or 1)
         month_visits = int(results[3] or today_visits)
         active_month = max(int(results[6] or 1), 1)
@@ -112,6 +115,9 @@ class AnalyticsService:
             return None
 
         total_visits = int(results[0]) if results[0] is not None else self.BASELINE_VISITS
+        if total_visits < self.BASELINE_VISITS:
+            total_visits = self.BASELINE_VISITS
+            self._redis_pipeline([["SET", "ccc:total_visits", str(total_visits)]])
         today_visits = int(results[1]) if results[1] is not None else 0
         month_visits = int(results[2]) if results[2] is not None else today_visits
         active_month = max(int(results[3] or 1), 1)
@@ -142,6 +148,10 @@ class AnalyticsService:
         if not counter:
             counter = GlobalCounter(key=self.VISITS_COUNTER_KEY, value=self.BASELINE_VISITS)
             db.add(counter)
+            db.commit()
+            db.refresh(counter)
+        elif counter.value < self.BASELINE_VISITS:
+            counter.value = self.BASELINE_VISITS
             db.commit()
             db.refresh(counter)
         return counter
